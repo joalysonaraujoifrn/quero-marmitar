@@ -33,42 +33,57 @@
             </a>
         </div>
 
-        <!-- MARMITA FIT -->
-        <section class="detalhe-marmita" id="marmita-fit">
+<section class="detalhe-marmita" id="marmita-fit">
 
-            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800"
-                 alt="Marmita Fit">
+    <img src="imagens/marmita-fit.jpg" alt="Marmita Fit">
 
-            <div class="informacoes">
-                <h2>Marmita Fit</h2>
+    <div class="informacoes">
 
-                <p class="descricao">
-                    Uma refeição equilibrada, saborosa e nutritiva,
-                    ideal para quem procura praticidade no dia a dia.
-                </p>
+        <h2>Marmita Fit</h2>
 
-                <h3>Ingredientes</h3>
-                <ul>
-                    <li>Peito de frango grelhado</li>
-                    <li>Arroz integral</li>
-                    <li>Brócolis</li>
-                    <li>Cenoura</li>
-                    <li>Batata-doce</li>
-                </ul>
+        <p>Uma opção saudável e deliciosa!</p>
 
-                <h3>Informações</h3>
-                <p>Categoria: Saudável</p>
-                <p>Porção: 400g</p>
-                <p>Acompanhamento: Legumes cozidos</p>
+        <h3>Ingredientes:</h3>
+        <p>Frango grelhado, arroz integral e legumes.</p>
 
-                <strong class="preco">R$ 19,90</strong>
+        <h3>Preço: R$ 19,90</h3>
 
-                <a href="https://wa.me/?text=Olá! Gostaria de pedir a Marmita Fit."
-                   class="botao">
-                    Fazer pedido pelo WhatsApp
-                </a>
-            </div>
-        </section>
+        <!-- ESCOLHER A QUANTIDADE -->
+        <div class="controle-quantidade">
+
+            <label>Quantidade:</label>
+
+            <input
+                type="number"
+                id="quantidade-fit"
+                value="1"
+                min="1"
+                max="20"
+                oninput="calcularTotal(19.90, 'quantidade-fit', 'total-fit')"
+            >
+
+        </div>
+
+        <!-- MOSTRAR O VALOR TOTAL -->
+        <div class="valor-total">
+
+            <h3>Valor total:</h3>
+
+            <strong id="total-fit">R$ 19,90</strong>
+
+        </div>
+
+        <!-- BOTÃO DE CONFIRMAR -->
+        <button
+            onclick="finalizarPedido('Marmita Fit', 19.90, 'quantidade-fit')"
+            class="botao"
+        >
+            Confirmar pedido
+        </button>
+
+    </div>
+
+</section>
 
         <!-- CARNE DE PANELA -->
         <section class="detalhe-marmita" id="carne-panela">
@@ -408,6 +423,6 @@
     <footer>
         <p>© 2026 Quero Marmitar - Todos os direitos reservados.</p>
     </footer>
-
+    <script src="script.js"></script>
 </body>
 </html>
