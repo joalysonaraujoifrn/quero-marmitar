@@ -1,0 +1,412 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #f8f8f2;
+    color: #333;
+}
+
+/* CABEÇALHO */
+
+header {
+    background-color: #174d35;
+    color: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #ffad42;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+nav a:hover,
+nav a.ativo {
+    color: #ffad42;
+}
+
+/* PÁGINA INICIAL */
+
+.banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 70px 8%;
+    gap: 40px;
+}
+
+.banner-texto {
+    max-width: 500px;
+}
+
+.banner-texto h1 {
+    font-size: 45px;
+    color: #174d35;
+    margin-bottom: 20px;
+}
+
+.banner-texto p {
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+.banner-imagem img {
+    width: 100%;
+    max-width: 480px;
+    height: 320px;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+.botao {
+    display: inline-block;
+    background-color: #f28c28;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.botao:hover {
+    background-color: #d97415;
+    transform: translateY(-3px);
+}
+
+/* BENEFÍCIOS */
+
+.beneficios {
+    text-align: center;
+    padding: 50px 8%;
+    background-color: white;
+}
+
+.beneficios h2 {
+    color: #174d35;
+    margin-bottom: 35px;
+    font-size: 30px;
+}
+
+.beneficios-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+}
+
+.beneficio {
+    background-color: #f8f8f2;
+    padding: 30px 20px;
+    border-radius: 12px;
+    flex: 1;
+}
+
+.beneficio h3 {
+    color: #174d35;
+    margin-bottom: 15px;
+}
+
+.beneficio p {
+    line-height: 1.5;
+}
+
+/* CHAMADA FINAL */
+
+.chamada {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.chamada h2 {
+    color: #174d35;
+    margin-bottom: 15px;
+}
+
+.chamada p {
+    margin-bottom: 25px;
+}
+
+/* CATÁLOGO */
+
+.catalogo {
+    padding: 50px 8%;
+}
+
+.titulo-catalogo {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.titulo-catalogo h1 {
+    font-size: 36px;
+    color: #174d35;
+    margin-bottom: 10px;
+}
+
+.titulo-catalogo p {
+    color: #666;
+    font-size: 17px;
+}
+
+/* CARDS DAS MARMITAS */
+
+.marmitas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.card {
+    background-color: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.13);
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.card-conteudo {
+    padding: 20px;
+}
+
+.card-conteudo h3 {
+    color: #174d35;
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.card-conteudo p {
+    color: #666;
+    line-height: 1.5;
+    min-height: 45px;
+    margin-bottom: 15px;
+}
+
+.card-conteudo strong {
+    display: block;
+    color: #e67e22;
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.botao-card {
+    display: block;
+    text-align: center;
+    background-color: #174d35;
+    color: white;
+    padding: 12px;
+    border-radius: 7px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.botao-card:hover {
+    background-color: #26734e;
+}
+
+/* RODAPÉ */
+
+footer {
+    background-color: #174d35;
+    color: white;
+    text-align: center;
+    padding: 22px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 900px) {
+
+    .marmitas {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .banner {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .beneficios-container {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 600px) {
+
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        gap: 20px;
+    }
+
+    .banner-texto h1 {
+        font-size: 32px;
+    }
+
+    .marmitas {
+        grid-template-columns: 1fr;
+    }
+
+    .catalogo {
+        padding: 35px 6%;
+    }
+}
+
+/* PÁGINA DE DETALHES */
+
+.detalhes {
+    padding: 40px 8%;
+    min-height: 70vh;
+}
+
+.aviso-detalhes {
+    text-align: center;
+    background-color: white;
+    padding: 35px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+    line-height: 2;
+}
+
+/* ESCONDE AS MARMITAS ATÉ UMA SER SELECIONADA */
+
+.detalhe-marmita {
+    display: none;
+    background-color: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    padding: 25px;
+    scroll-margin-top: 20px;
+}
+
+/* MOSTRA SOMENTE A MARMITA SELECIONADA */
+
+.detalhe-marmita:target {
+    display: grid;
+}
+
+.detalhe-marmita img {
+    width: 100%;
+    height: 100%;
+    min-height: 350px;
+    max-height: 500px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.informacoes {
+    padding: 15px;
+}
+
+.informacoes h2 {
+    color: #174d35;
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.descricao {
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.informacoes h3 {
+    color: #174d35;
+    margin-bottom: 12px;
+    margin-top: 20px;
+}
+
+.informacoes ul {
+    padding-left: 22px;
+    line-height: 1.9;
+    color: #555;
+}
+
+.informacoes p {
+    color: #555;
+    line-height: 1.8;
+}
+
+.preco {
+    display: block;
+    color: #e67e22;
+    font-size: 30px;
+    margin: 25px 0;
+}
+
+.informacoes .botao {
+    text-align: center;
+    width: 100%;
+}
+
+/* RESPONSIVIDADE DOS DETALHES */
+
+@media (max-width: 800px) {
+
+    .detalhe-marmita:target {
+        grid-template-columns: 1fr;
+    }
+
+    .detalhe-marmita img {
+        height: 250px;
+        min-height: auto;
+    }
+
+    .informacoes {
+        padding: 5px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .detalhes {
+        padding: 30px 5%;
+    }
+
+    .informacoes h2 {
+        font-size: 25px;
+    }
+
+    .aviso-detalhes {
+        padding: 20px;
+    }
+}
