@@ -1,427 +1,337 @@
+
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quero Marmitar | Detalhes</title>
+
+    <title>Quero Marmitar - Nossas Marmitas</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
     <header>
-        <div class="logo">Quero <span>Marmitar</span></div>
-
-        <nav>
-            <a href="index.html">Início</a>
-            <a href="catalogo.html" class="ativo">Cardápio</a>
-        </nav>
+        <h1>Quero Marmitar</h1>
+        <p>Confira nossas deliciosas opções!</p>
     </header>
 
-    <main class="detalhes">
+    <main>
 
-        <div class="titulo-catalogo">
-            <h1>Conheça nossa marmita!</h1>
-            <p>Veja todos os detalhes antes de fazer seu pedido.</p>
-        </div>
+        <h2>Nossas Marmitas</h2>
 
-        <div class="aviso-detalhes">
-            Selecione uma marmita no nosso cardápio para visualizar
-            seus ingredientes e informações.
-            <br>
-            <a href="catalogo.html" class="botao">
-                Voltar ao cardápio
-            </a>
-        </div>
+        <!-- MARMITA 1 -->
+        <section class="detalhe-marmita" id="marmita-fit">
 
-<section class="detalhe-marmita" id="marmita-fit">
+            <img src="./imgs/photo-1546069901-ba9599a7e63c.png" alt="Marmita Fit">
 
-    <img src="imagens/marmita-fit.jpg" alt="Marmita Fit">
+            <div class="informacoes">
 
-    <div class="informacoes">
+                <h2>Marmita Fit</h2>
+                <p>Uma opção saudável e deliciosa para o seu dia!</p>
 
-        <h2>Marmita Fit</h2>
+                <h3>Ingredientes:</h3>
+                <p>Frango grelhado, arroz integral e legumes.</p>
 
-        <p>Uma opção saudável e deliciosa!</p>
+                <h3>Preço: R$ 19,90</h3>
 
-        <h3>Ingredientes:</h3>
-        <p>Frango grelhado, arroz integral e legumes.</p>
+                <label>Quantidade:</label>
+                <input type="number" id="quantidade-fit"
+                    value="1" min="1" max="20"
+                    oninput="calcularTotal(19.90, 'quantidade-fit', 'total-fit')">
 
-        <h3>Preço: R$ 19,90</h3>
+                <h3>Valor total:</h3>
+                <strong id="total-fit">R$ 19,90</strong>
 
-        <!-- ESCOLHER A QUANTIDADE -->
-        <div class="controle-quantidade">
+                <button onclick="finalizarPedido('Marmita Fit', 19.90, 'quantidade-fit')">
+                    Confirmar pedido
+                </button>
 
-            <label>Quantidade:</label>
+            </div>
+        </section>
 
-            <input
-                type="number"
-                id="quantidade-fit"
-                value="1"
-                min="1"
-                max="20"
-                oninput="calcularTotal(19.90, 'quantidade-fit', 'total-fit')"
-            >
 
-        </div>
-
-        <!-- MOSTRAR O VALOR TOTAL -->
-        <div class="valor-total">
-
-            <h3>Valor total:</h3>
-
-            <strong id="total-fit">R$ 19,90</strong>
-
-        </div>
-
-        <!-- BOTÃO DE CONFIRMAR -->
-        <button
-            onclick="finalizarPedido('Marmita Fit', 19.90, 'quantidade-fit')"
-            class="botao"
-        >
-            Confirmar pedido
-        </button>
-
-    </div>
-
-</section>
-
-        <!-- CARNE DE PANELA -->
+        <!-- MARMITA 2 -->
         <section class="detalhe-marmita" id="carne-panela">
 
-            <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=800"
-                 alt="Carne de Panela">
+            <img src="./imgs/CARNE-DE-PANELA-COM-BATATA-1980x1188.png" alt="Carne de Panela">
 
             <div class="informacoes">
+
                 <h2>Carne de Panela</h2>
+                <p>Carne macia e saborosa, preparada especialmente para você.</p>
 
-                <p class="descricao">
-                    Carne macia e suculenta, preparada com temperos
-                    especiais para proporcionar aquele sabor caseiro.
-                </p>
+                <h3>Ingredientes:</h3>
+                <p>Carne bovina, arroz, feijão e batata.</p>
 
-                <h3>Ingredientes</h3>
-                <ul>
-                    <li>Carne bovina</li>
-                    <li>Arroz branco</li>
-                    <li>Feijão carioca</li>
-                    <li>Batata</li>
-                    <li>Cebola e alho</li>
-                </ul>
+                <h3>Preço: R$ 22,90</h3>
 
-                <h3>Informações</h3>
-                <p>Categoria: Tradicional</p>
-                <p>Porção: 450g</p>
-                <p>Acompanhamento: Purê de batata</p>
+                <label>Quantidade:</label>
+                <input type="number" id="quantidade-carne"
+                    value="1" min="1" max="20"
+                    oninput="calcularTotal(22.90, 'quantidade-carne', 'total-carne')">
 
-                <strong class="preco">R$ 22,90</strong>
+                <h3>Valor total:</h3>
+                <strong id="total-carne">R$ 22,90</strong>
 
-                <a href="https://wa.me/?text=Olá! Gostaria de pedir a Carne de Panela."
-                   class="botao">
-                    Fazer pedido pelo WhatsApp
-                </a>
+                <button onclick="finalizarPedido('Carne de Panela', 22.90, 'quantidade-carne')">
+                    Confirmar pedido
+                </button>
+
             </div>
         </section>
 
-        <!-- VEGETARIANA -->
-        <section class="detalhe-marmita" id="marmita-vegetariana">
 
-            <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=800"
-                 alt="Marmita Vegetariana">
+        <!-- MARMITA 3 -->
+        <section class="detalhe-marmita" id="vegetariana">
+
+            <img src="./imgs/photo-1512621776951-a57141f2eefd.png" alt="Marmita Vegetariana">
 
             <div class="informacoes">
+
                 <h2>Marmita Vegetariana</h2>
+                <p>Uma refeição leve e cheia de sabor.</p>
 
-                <p class="descricao">
-                    Uma opção colorida e nutritiva, preparada
-                    especialmente para quem prefere refeições sem carne.
-                </p>
+                <h3>Ingredientes:</h3>
+                <p>Arroz, feijão, abobrinha, cenoura e brócolis.</p>
 
-                <h3>Ingredientes</h3>
-                <ul>
-                    <li>Arroz integral</li>
-                    <li>Grão-de-bico</li>
-                    <li>Brócolis</li>
-                    <li>Cenoura</li>
-                    <li>Abobrinha</li>
-                </ul>
+                <h3>Preço: R$ 18,90</h3>
 
-                <h3>Informações</h3>
-                <p>Categoria: Vegetariana</p>
-                <p>Porção: 400g</p>
-                <p>Acompanhamento: Mix de legumes</p>
+                <label>Quantidade:</label>
+                <input type="number" id="quantidade-vegetariana"
+                    value="1" min="1" max="20"
+                    oninput="calcularTotal(18.90, 'quantidade-vegetariana', 'total-vegetariana')">
 
-                <strong class="preco">R$ 18,90</strong>
+                <h3>Valor total:</h3>
+                <strong id="total-vegetariana">R$ 18,90</strong>
 
-                <a href="https://wa.me/?text=Olá! Gostaria de pedir a Marmita Vegetariana."
-                   class="botao">
-                    Fazer pedido pelo WhatsApp
-                </a>
+                <button onclick="finalizarPedido('Marmita Vegetariana', 18.90, 'quantidade-vegetariana')">
+                    Confirmar pedido
+                </button>
+
             </div>
         </section>
 
-        <!-- FRANGO CREMOSO -->
+
+        <!-- MARMITA 4 -->
         <section class="detalhe-marmita" id="frango-cremoso">
 
-            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=800"
-                 alt="Frango Cremoso">
+            <img src="./imgs/marmita-de-frango-desfiado-cremoso-arroz-feijao-cario-huf6zs.webp" alt="Frango Cremoso">
 
             <div class="informacoes">
+
                 <h2>Frango Cremoso</h2>
+                <p>Frango preparado com um molho cremoso e irresistível.</p>
 
-                <p class="descricao">
-                    Frango preparado com molho cremoso e temperos
-                    selecionados, perfeito para quem ama uma refeição saborosa.
-                </p>
+                <h3>Ingredientes:</h3>
+                <p>Frango, creme de leite, arroz e batata palha.</p>
 
-                <h3>Ingredientes</h3>
-                <ul>
-                    <li>Peito de frango</li>
-                    <li>Creme de leite</li>
-                    <li>Arroz branco</li>
-                    <li>Batata</li>
-                    <li>Alho e cebola</li>
-                </ul>
+                <h3>Preço: R$ 21,90</h3>
 
-                <h3>Informações</h3>
-                <p>Categoria: Especial</p>
-                <p>Porção: 450g</p>
-                <p>Acompanhamento: Batatas assadas</p>
+                <label>Quantidade:</label>
+                <input type="number" id="quantidade-frango"
+                    value="1" min="1" max="20"
+                    oninput="calcularTotal(21.90, 'quantidade-frango', 'total-frango')">
 
-                <strong class="preco">R$ 21,90</strong>
+                <h3>Valor total:</h3>
+                <strong id="total-frango">R$ 21,90</strong>
 
-                <a href="https://wa.me/?text=Olá! Gostaria de pedir o Frango Cremoso."
-                   class="botao">
-                    Fazer pedido pelo WhatsApp
-                </a>
+                <button onclick="finalizarPedido('Frango Cremoso', 21.90, 'quantidade-frango')">
+                    Confirmar pedido
+                </button>
+
             </div>
         </section>
 
-        <!-- STROGONOFF -->
+
+        <!-- MARMITA 5 -->
         <section class="detalhe-marmita" id="strogonoff">
 
-            <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=800"
-                 alt="Strogonoff de Frango">
+            <img src="./imgs/post-4044-2.webp" alt="Strogonoff de Frango">
 
             <div class="informacoes">
+
                 <h2>Strogonoff de Frango</h2>
+                <p>Uma combinação clássica para deixar sua refeição especial.</p>
 
-                <p class="descricao">
-                    Um clássico irresistível com frango em molho cremoso,
-                    acompanhado de arroz e batata palha.
-                </p>
+                <h3>Ingredientes:</h3>
+                <p>Frango, molho de tomate, creme de leite, arroz e batata palha.</p>
 
-                <h3>Ingredientes</h3>
-                <ul>
-                    <li>Frango em cubos</li>
-                    <li>Creme de leite</li>
-                    <li>Molho de tomate</li>
-                    <li>Arroz branco</li>
-                    <li>Batata palha</li>
-                </ul>
+                <h3>Preço: R$ 23,90</h3>
 
-                <h3>Informações</h3>
-                <p>Categoria: Tradicional</p>
-                <p>Porção: 450g</p>
-                <p>Acompanhamento: Batata palha</p>
+                <label>Quantidade:</label>
+                <input type="number" id="quantidade-strogonoff"
+                    value="1" min="1" max="20"
+                    oninput="calcularTotal(23.90, 'quantidade-strogonoff', 'total-strogonoff')">
 
-                <strong class="preco">R$ 23,90</strong>
+                <h3>Valor total:</h3>
+                <strong id="total-strogonoff">R$ 23,90</strong>
 
-                <a href="https://wa.me/?text=Olá! Gostaria de pedir o Strogonoff de Frango."
-                   class="botao">
-                    Fazer pedido pelo WhatsApp
-                </a>
+                <button onclick="finalizarPedido('Strogonoff de Frango', 23.90, 'quantidade-strogonoff')">
+                    Confirmar pedido
+                </button>
+
             </div>
         </section>
 
-        <!-- PEIXE -->
-        <section class="detalhe-marmita" id="peixe-grelhado">
 
-            <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=800"
-                 alt="Peixe Grelhado">
+        <!-- MARMITA 6 -->
+        <section class="detalhe-marmita" id="peixe">
+
+            <img src="./imgs/marmita-peixe-grelhado-real-DoueN_uD.png" alt="Peixe Grelhado">
 
             <div class="informacoes">
+
                 <h2>Peixe Grelhado</h2>
+                <p>Uma refeição leve, saborosa e nutritiva.</p>
 
-                <p class="descricao">
-                    Filé de peixe grelhado, leve e saboroso,
-                    acompanhado de arroz e vegetais.
-                </p>
+                <h3>Ingredientes:</h3>
+                <p>Peixe grelhado, arroz, purê de batata e salada.</p>
 
-                <h3>Ingredientes</h3>
-                <ul>
-                    <li>Filé de peixe</li>
-                    <li>Arroz branco</li>
-                    <li>Cenoura</li>
-                    <li>Brócolis</li>
-                    <li>Limão e ervas</li>
-                </ul>
+                <h3>Preço: R$ 25,90</h3>
 
-                <h3>Informações</h3>
-                <p>Categoria: Saudável</p>
-                <p>Porção: 400g</p>
-                <p>Acompanhamento: Legumes cozidos</p>
+                <label>Quantidade:</label>
+                <input type="number" id="quantidade-peixe"
+                    value="1" min="1" max="20"
+                    oninput="calcularTotal(25.90, 'quantidade-peixe', 'total-peixe')">
 
-                <strong class="preco">R$ 25,90</strong>
+                <h3>Valor total:</h3>
+                <strong id="total-peixe">R$ 25,90</strong>
 
-                <a href="https://wa.me/?text=Olá! Gostaria de pedir o Peixe Grelhado."
-                   class="botao">
-                    Fazer pedido pelo WhatsApp
-                </a>
+                <button onclick="finalizarPedido('Peixe Grelhado', 25.90, 'quantidade-peixe')">
+                    Confirmar pedido
+                </button>
+
             </div>
         </section>
 
-        <!-- CARNE MOÍDA -->
+
+        <!-- MARMITA 7 -->
         <section class="detalhe-marmita" id="carne-moida">
 
-            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800"
-                 alt="Carne Moída">
+            <img src="./imgs/carne-moida-com-arroz-feijao-legumes-light-is-good-6a59708697537.png" alt="Carne Moída">
 
             <div class="informacoes">
+
                 <h2>Carne Moída</h2>
+                <p>Uma refeição caseira e cheia de sabor.</p>
 
-                <p class="descricao">
-                    Carne moída refogada com temperos caseiros,
-                    acompanhada de uma combinação tradicional.
-                </p>
+                <h3>Ingredientes:</h3>
+                <p>Carne moída, arroz, feijão e legumes.</p>
 
-                <h3>Ingredientes</h3>
-                <ul>
-                    <li>Carne moída bovina</li>
-                    <li>Arroz branco</li>
-                    <li>Feijão carioca</li>
-                    <li>Macarrão</li>
-                    <li>Tomate e cebola</li>
-                </ul>
+                <h3>Preço: R$ 19,90</h3>
 
-                <h3>Informações</h3>
-                <p>Categoria: Tradicional</p>
-                <p>Porção: 450g</p>
-                <p>Acompanhamento: Macarrão</p>
+                <label>Quantidade:</label>
+                <input type="number" id="quantidade-moida"
+                    value="1" min="1" max="20"
+                    oninput="calcularTotal(19.90, 'quantidade-moida', 'total-moida')">
 
-                <strong class="preco">R$ 19,90</strong>
+                <h3>Valor total:</h3>
+                <strong id="total-moida">R$ 19,90</strong>
 
-                <a href="https://wa.me/?text=Olá! Gostaria de pedir a Marmita de Carne Moída."
-                   class="botao">
-                    Fazer pedido pelo WhatsApp
-                </a>
+                <button onclick="finalizarPedido('Carne Moída', 19.90, 'quantidade-moida')">
+                    Confirmar pedido
+                </button>
+
             </div>
         </section>
 
-        <!-- ALMONDEGAS -->
+
+        <!-- MARMITA 8 -->
         <section class="detalhe-marmita" id="almondegas">
 
-            <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=800"
-                 alt="Almôndegas">
+            <img src="./imgs/2018-03-12-12.43.03.2.bx_.jpg" alt="Almôndegas">
 
             <div class="informacoes">
+
                 <h2>Almôndegas</h2>
+                <p>Almôndegas suculentas acompanhadas de uma refeição completa.</p>
 
-                <p class="descricao">
-                    Almôndegas suculentas ao molho de tomate,
-                    acompanhadas de arroz e purê de batata.
-                </p>
+                <h3>Ingredientes:</h3>
+                <p>Almôndegas bovinas, arroz, feijão e molho de tomate.</p>
 
-                <h3>Ingredientes</h3>
-                <ul>
-                    <li>Carne bovina moída</li>
-                    <li>Molho de tomate</li>
-                    <li>Arroz branco</li>
-                    <li>Batata</li>
-                    <li>Temperos naturais</li>
-                </ul>
+                <h3>Preço: R$ 22,90</h3>
 
-                <h3>Informações</h3>
-                <p>Categoria: Tradicional</p>
-                <p>Porção: 450g</p>
-                <p>Acompanhamento: Purê de batata</p>
+                <label>Quantidade:</label>
+                <input type="number" id="quantidade-almondegas"
+                    value="1" min="1" max="20"
+                    oninput="calcularTotal(22.90, 'quantidade-almondegas', 'total-almondegas')">
 
-                <strong class="preco">R$ 22,90</strong>
+                <h3>Valor total:</h3>
+                <strong id="total-almondegas">R$ 22,90</strong>
 
-                <a href="https://wa.me/?text=Olá! Gostaria de pedir a Marmita de Almôndegas."
-                   class="botao">
-                    Fazer pedido pelo WhatsApp
-                </a>
+                <button onclick="finalizarPedido('Almôndegas', 22.90, 'quantidade-almondegas')">
+                    Confirmar pedido
+                </button>
+
             </div>
         </section>
 
-        <!-- LEGUMES -->
-        <section class="detalhe-marmita" id="legumes-salteados">
 
-            <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=800"
-                 alt="Legumes Salteados">
+        <!-- MARMITA 9 -->
+        <section class="detalhe-marmita" id="legumes">
+
+            <img src="./imgs/legumes-salteados-no-shoyu-0-rotated.webp" alt="Legumes Salteados">
 
             <div class="informacoes">
+
                 <h2>Legumes Salteados</h2>
+                <p>Uma opção leve e colorida para sua alimentação.</p>
 
-                <p class="descricao">
-                    Uma combinação de vegetais frescos salteados,
-                    acompanhados de arroz integral e frango.
-                </p>
+                <h3>Ingredientes:</h3>
+                <p>Brócolis, cenoura, abobrinha, arroz e grão-de-bico.</p>
 
-                <h3>Ingredientes</h3>
-                <ul>
-                    <li>Brócolis</li>
-                    <li>Cenoura</li>
-                    <li>Abobrinha</li>
-                    <li>Arroz integral</li>
-                    <li>Frango grelhado</li>
-                </ul>
+                <h3>Preço: R$ 20,90</h3>
 
-                <h3>Informações</h3>
-                <p>Categoria: Saudável</p>
-                <p>Porção: 400g</p>
-                <p>Acompanhamento: Mix de vegetais</p>
+                <label>Quantidade:</label>
+                <input type="number" id="quantidade-legumes"
+                    value="1" min="1" max="20"
+                    oninput="calcularTotal(20.90, 'quantidade-legumes', 'total-legumes')">
 
-                <strong class="preco">R$ 20,90</strong>
+                <h3>Valor total:</h3>
+                <strong id="total-legumes">R$ 20,90</strong>
 
-                <a href="https://wa.me/?text=Olá! Gostaria de pedir Legumes Salteados."
-                   class="botao">
-                    Fazer pedido pelo WhatsApp
-                </a>
+                <button onclick="finalizarPedido('Legumes Salteados', 20.90, 'quantidade-legumes')">
+                    Confirmar pedido
+                </button>
+
             </div>
         </section>
 
-        <!-- MARMITA ESPECIAL -->
-        <section class="detalhe-marmita" id="marmita-especial">
 
-            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800"
-                 alt="Marmita Especial">
+        <!-- MARMITA 10 -->
+        <section class="detalhe-marmita" id="especial">
+
+            <img src="./imgs/phpc147ih.png" alt="Marmita Especial">
 
             <div class="informacoes">
+
                 <h2>Marmita Especial</h2>
+                <p>Uma refeição completa para quem deseja algo especial.</p>
 
-                <p class="descricao">
-                    Uma refeição completa e caprichada,
-                    com diferentes opções de carnes e acompanhamentos.
-                </p>
+                <h3>Ingredientes:</h3>
+                <p>Carne bovina, frango, arroz, feijão, farofa e salada.</p>
 
-                <h3>Ingredientes</h3>
-                <ul>
-                    <li>Frango grelhado</li>
-                    <li>Carne bovina</li>
-                    <li>Arroz branco</li>
-                    <li>Feijão</li>
-                    <li>Legumes variados</li>
-                </ul>
+                <h3>Preço: R$ 27,90</h3>
 
-                <h3>Informações</h3>
-                <p>Categoria: Especial</p>
-                <p>Porção: 500g</p>
-                <p>Acompanhamento: Arroz, feijão e legumes</p>
+                <label>Quantidade:</label>
+                <input type="number" id="quantidade-especial"
+                    value="1" min="1" max="20"
+                    oninput="calcularTotal(27.90, 'quantidade-especial', 'total-especial')">
 
-                <strong class="preco">R$ 27,90</strong>
+                <h3>Valor total:</h3>
+                <strong id="total-especial">R$ 27,90</strong>
 
-                <a href="https://wa.me/?text=Olá! Gostaria de pedir a Marmita Especial."
-                   class="botao">
-                    Fazer pedido pelo WhatsApp
-                </a>
+                <button onclick="finalizarPedido('Marmita Especial', 27.90, 'quantidade-especial')">
+                    Confirmar pedido
+                </button>
             </div>
         </section>
-
     </main>
-
     <footer>
-        <p>© 2026 Quero Marmitar - Todos os direitos reservados.</p>
+        <p>Quero Marmitar - Todos os direitos reservados.</p>
     </footer>
     <script src="script.js"></script>
 </body>
