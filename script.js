@@ -1,14 +1,16 @@
 
 const lista = [];
+let categoriaSelecionada = "Todas";
 
 class Marmita {
-    constructor(id, img, nom, desc, ing, preco) {
+    constructor(id, img, nom, desc, ing, preco, cat) {
         this.id = id;
         this.imagem = img;
         this.nome = nom;
         this.descricao = desc;
         this.ingredientes = ing;
         this.preco = preco;
+        this.categoria = cat;
     }
 
     comoCard() {
@@ -65,83 +67,93 @@ class Marmita {
 window.addEventListener("load", function(e) {
     const m1 = new Marmita(
         1,
-        "./imagens/marmita-fit.jpg",
+        "./imgs/marmita-fit.jpg",
         "Marmita Fit",
         "Uma refeição saudável e deliciosa.",
         "Frango grelhado, arroz integral e legumes.",
-        19.90
+        19.90,
+        "Fit"
     );
     const m2 = new Marmita(
         2,
-        "./imagens/carne-panela.jpg",
+        "./imgs/carne-panela.jpg",
         "Carne de Panela",
         "Carne macia e saborosa.",
         "Carne bovina, arroz, feijão e batata.",
-        22.90
+        22.90,
+        "Tradicional"
     );
     const m3 = new Marmita(
         3,
-        "./imagens/marmita-vegetariana.jpg",
+        "./imgs/marmita-vegetariana.jpg",
         "Marmita Vegetariana",
         "Uma refeição leve e nutritiva.",
         "Arroz, feijão, abobrinha, cenoura e brócolis.",
-        18.90
+        18.90,
+        "Vegetariana"
     );
     const m4 = new Marmita(
         4,
-        "./imagens/frango-cremoso.jpg",
+        "./imgs/frango-cremoso.jpg",
         "Frango Cremoso",
         "Frango preparado com molho cremoso.",
         "Frango, creme de leite, arroz e batata palha.",
-        21.90
+        21.90,
+        "Cremosa"
     );
     const m5 = new Marmita(
         5,
-        "./imagens/strogonoff.jpg",
+        "./imgs/strogonoff.jpg",
         "Strogonoff de Frango",
         "Uma combinação clássica e deliciosa.",
         "Frango, molho de tomate, creme de leite e batata palha.",
-        23.90
+        23.90,
+        "Cremosa"
     );
     const m6 = new Marmita(
         6,
-        "./imagens/peixe.jpg",
+        "./imgs/peixe.jpg",
         "Peixe Grelhado",
         "Uma refeição leve e saborosa.",
         "Peixe grelhado, arroz, purê de batata e salada.",
-        25.90
+        25.90,
+        "Fit"
     );
     const m7 = new Marmita(
         7,
-        "./imagens/carne-moida.jpg",
+        "./imgs/carne-moida.jpg",
         "Carne Moída",
         "Uma refeição caseira.",
         "Carne moída, arroz, feijão e legumes.",
-        19.90
+        19.90,
+        "Tradicional"
     );
     const m8 = new Marmita(
         8,
-        "./imagens/almondegas.jpg",
+        "./imgs/almondegas.jpg",
         "Almôndegas",
         "Almôndegas suculentas e saborosas.",
         "Almôndegas bovinas, arroz, feijão e molho de tomate.",
-        22.90
+        22.90,
+        "Tradicional"
     );
     const m9 = new Marmita(
         9,
-        "./imagens/legumes.jpg",
+        "./imgs/legumes.jpg",
         "Legumes Salteados",
         "Uma opção leve e colorida.",
         "Brócolis, cenoura, abobrinha e grão-de-bico.",
-        20.90
+        20.90,
+        "Vegetariana"
     );
     const m10 = new Marmita(
         10,
-        "./imagens/marmita-especial.jpg",
+        "./imgs/marmita-especial.jpg",
         "Marmita Especial",
         "Uma refeição completa.",
         "Carne bovina, frango, arroz, feijão e salada.",
-        27.90
+        27.90,
+        "Especial"
     );
     lista.push(m1, m2, m3, m4, m5, m6, m7, m8, m9, m10);
     if (document.getElementById("marmita-list") != null) {
@@ -154,10 +166,39 @@ window.addEventListener("load", function(e) {
 
 function exibirLista() {
     const marmita_list = document.getElementById("marmita-list");
+    const campoPesquisa = document.getElementById("pesquisa");
+    let pesquisa = "";
+    if (campoPesquisa != null) {
+        pesquisa = campoPesquisa.value.toLowerCase();
+    }
     marmita_list.innerHTML = "";
     for (let i = 0; i < lista.length; i++) {
         let item = lista[i];
-        marmita_list.append(item.comoCard());
+        if (
+            (categoriaSelecionada == "Todas" || item.categoria == categoriaSelecionada) &&
+            item.nome.toLowerCase().includes(pesquisa)
+        ) {
+            marmita_list.append(item.comoCard());
+        }
+    }
+}
+
+function filtrarMarmitas() {
+    exibirLista();
+}
+
+function filtrarCategoria(categoria) {
+    const pesquisa = document.getElementById("pesquisa").value.toLowerCase();
+    const marmita_list = document.getElementById("marmita-list");
+    marmita_list.innerHTML = "";
+    for (let i = 0; i < lista.length; i++) {
+        const marmita = lista[i];
+        if (
+            (categoria == "Todas" || marmita.categoria == categoria) &&
+            marmita.nome.toLowerCase().includes(pesquisa)
+        ) {
+            marmita_list.append(marmita.comoCard());
+        }
     }
 }
 

@@ -24,10 +24,28 @@
             <p>Escolha sua marmita favorita!</p>
         </div>
 
+        <div class="filtros-catalogo">
+            <div class="barra-pesquisa">
+                <input
+                    type="text"
+                    id="pesquisa"
+                    placeholder="Pesquisar marmita..."
+                    oninput="filtrarMarmitas()"
+                >
+            </div>
+            <div class="categorias">
+                <button onclick="filtrarCategoria('Todas')">Todas</button>
+                <button onclick="filtrarCategoria('Fit')">Fit</button>
+                <button onclick="filtrarCategoria('Tradicional')">Tradicional</button>
+                <button onclick="filtrarCategoria('Vegetariana')">Vegetariana</button>
+                <button onclick="filtrarCategoria('Especial')">Especial</button>
+            </div>
+        </div>
+
         <section class="marmitas" id="marmita-list">
 
             <div class="card">
-                <img src="./imgs/marmita-fit.png" alt="Marmita saudável">
+                <img src="./imgs/marmita-fit.jpg" alt="Marmita saudável">
                 <div class="card-conteudo">
                     <h3>Marmita Fit</h3>
                     <p>Frango grelhado, arroz integral e legumes.</p>
@@ -37,7 +55,7 @@
             </div>
 
             <div class="card">
-                <img src="./imgs/carne-panela.png" alt="Marmita de carne">
+                <img src="./imgs/carne-panela.jpg" alt="Marmita de carne">
                 <div class="card-conteudo">
                     <h3>Carne de Panela</h3>
                     <p>Carne de panela, arroz, feijão e purê.</p>
@@ -47,7 +65,7 @@
             </div>
 
             <div class="card">
-                <img src="./imgs/marmita-vegetariana.png" alt="Marmita vegetariana">
+                <img src="./imgs/marmita-vegetariana.jpg" alt="Marmita vegetariana">
                 <div class="card-conteudo">
                     <h3>Marmita Vegetariana</h3>
                     <p>Arroz, legumes, salada e grão-de-bico.</p>
@@ -57,7 +75,7 @@
             </div>
 
             <div class="card">
-                <img src="./imgs/frango-cremoso.webp" alt="Marmita de frango">
+                <img src="./imgs/frango-cremoso.jpg" alt="Marmita de frango">
                 <div class="card-conteudo">
                     <h3>Frango Cremoso</h3>
                     <p>Frango ao molho cremoso, arroz e batata.</p>
@@ -67,7 +85,7 @@
             </div>
 
             <div class="card">
-                <img src="./imgs/strogonoff.webp" alt="Marmita de strogonoff">
+                <img src="./imgs/strogonoff.jpg" alt="Marmita de strogonoff">
                 <div class="card-conteudo">
                     <h3>Strogonoff de Frango</h3>
                     <p>Strogonoff de frango, arroz e batata palha.</p>
@@ -77,7 +95,7 @@
             </div>
 
             <div class="card">
-                <img src="./imgs/peixe.png" alt="Marmita de peixe">
+                <img src="./imgs/peixe.jpg" alt="Marmita de peixe">
                 <div class="card-conteudo">
                     <h3>Peixe Grelhado</h3>
                     <p>Filé de peixe, arroz e legumes cozidos.</p>
@@ -87,7 +105,7 @@
             </div>
 
             <div class="card">
-                <img src="./imgs/carne-moida.png" alt="Marmita de carne moída">
+                <img src="./imgs/carne-moida.jpg" alt="Marmita de carne moída">
                 <div class="card-conteudo">
                     <h3>Carne Moída</h3>
                     <p>Carne moída, arroz, feijão e macarrão.</p>
@@ -107,7 +125,7 @@
             </div>
 
             <div class="card">
-                <img src="./imgs/legumes.webp" alt="Marmita de legumes">
+                <img src="./imgs/legumes.jpg" alt="Marmita de legumes">
                 <div class="card-conteudo">
                     <h3>Legumes Salteados</h3>
                     <p>Mix de legumes, arroz integral e frango.</p>
@@ -117,7 +135,7 @@
             </div>
 
             <div class="card">
-                <img src="./imgs/marmita-especial.png" alt="Marmita especial">
+                <img src="./imgs/marmita-especial.jpg" alt="Marmita especial">
                 <div class="card-conteudo">
                     <h3>Marmita Especial</h3>
                     <p>Frango, carne, arroz, feijão e acompanhamentos.</p>
