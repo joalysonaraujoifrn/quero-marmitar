@@ -143,8 +143,7 @@ window.addEventListener("load", function(e) {
         "Carne bovina, frango, arroz, feijão e salada.",
         27.90
     );
-    lista.push(m1, m2, m3, m4, m5,
-               m6, m7, m8, m9, m10);
+    lista.push(m1, m2, m3, m4, m5, m6, m7, m8, m9, m10);
     if (document.getElementById("marmita-list") != null) {
         exibirLista();
     }
