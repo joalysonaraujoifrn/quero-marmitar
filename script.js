@@ -183,9 +183,7 @@ function exibirLista() {
     }
 }
 
-function filtrarMarmitas() {
-    exibirLista();
-}
+
 
 function filtrarCategoria(categoria) {
     const pesquisa = document.getElementById("pesquisa").value.toLowerCase();
